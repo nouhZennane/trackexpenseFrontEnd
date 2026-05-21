@@ -1,0 +1,61 @@
+<div class="bg-white rounded-xl p-6 shadow-xl w-100">
+  <!-- Title -->
+  <h2 class="text-xl font-bold mb-6">
+    {{ data.title }}
+  </h2>
+
+  <!-- Form -->
+  <div class="flex flex-col gap-4">
+
+    @if (erorMessage()) {
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+        <strong class="font-bold">Error! </strong>
+        <span class="block sm:inline">{{ erorMessage() }}</span>
+      </div>
+    }
+   
+    <!-- Amount -->
+    <input
+      type="number"
+      required="amount field is required"
+      placeholder="Amount"
+      [(ngModel)]="form.amount"
+      class="border border-gray-200 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none"
+    />
+
+    <!-- Description -->
+    <input
+      type="text"
+      placeholder="Description"
+      required="description field is required"
+      [(ngModel)]="form.description"
+      class="border border-gray-200 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none"
+    />
+
+    <!-- Category -->
+    <select
+      required="category field is required"
+      [(ngModel)]="form.category"
+      class="border border-gray-200 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none"
+    >
+      <option value="" disabled>Select category</option>
+      <option value="Daily">Daily</option>
+      <option value="Food">Food</option>
+      <option value="Transport">Transport</option>
+    </select>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex justify-end gap-3 mt-6">
+    <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg" (click)="close()">
+      Cancel
+    </button>
+
+    <button
+      class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600"
+      (click)="confirm()"
+    >
+      Create
+    </button>
+  </div>
+</div>

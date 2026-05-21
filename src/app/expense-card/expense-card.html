@@ -1,0 +1,35 @@
+<div class="bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition p-5 h-full">
+
+  <!-- Header -->
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="text-lg font-semibold text-gray-800">
+        {{ expense.category }}
+      </h3>
+      <p class="text-sm text-gray-400">
+        {{ expense.date  }}
+      </p>
+    </div>
+
+    <span class="text-orange-600 font-bold text-lg">
+      ${{ expense.amount }}
+    </span>
+  </div>
+
+  <!-- Description -->
+  <p class="mt-3 text-gray-600 text-sm">
+    {{ expense.description }}
+  </p>
+
+  <!-- Footer -->
+  <div class="mt-4 flex justify-between items-center">
+    <span class="text-xs text-gray-400">
+      ID: {{ expense.id }}
+    </span>
+
+    <button class="text-sm text-red-500 hover:text-red-700 transition">
+      Delete
+    </button>
+  </div>
+
+</div>
